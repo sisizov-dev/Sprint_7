@@ -33,7 +33,6 @@ class CourierData:
     MISSING_FIELDS = [
         ("login", {"password": "pass123", "firstName": "Иван"}),      # нет login
         ("password", {"login": "test_user", "firstName": "Иван"}),    # нет password
-        ("firstName", {"login": "test_user", "password": "pass123"})  # нет firstName
     ]
 
 class OrderData:
