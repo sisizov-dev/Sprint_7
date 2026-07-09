@@ -2,37 +2,42 @@ import random
 import string
 
 class CourierData:
-    # Статические данные (константы)
-    VALID_LOGIN = "test_courier"
-    VALID_PASSWORD = "123456"
-    VALID_FIRST_NAME = "Иван"
-    
+    # Невалидные данные (для тестов ошибок)
     INVALID_LOGIN = "не_существующий"
     INVALID_PASSWORD = "wrong_pass"
     
-    # Методы-генераторы случайных данных
+    # Данные для параметризации тестов логина
+    LOGIN_PAYLOADS = {
+        "invalid_login": {"login": INVALID_LOGIN, "password": "123456"},
+        "invalid_password": {"login": "test_courier", "password": INVALID_PASSWORD},
+        "nonexistent": {"login": "user_not_exist", "password": "pass_not_exist"}
+    }
+    
+    MISSING_LOGIN_FIELDS = [
+        ("login", {"password": "123456"}),       # нет логина
+        ("password", {"login": "test_courier"})  # нет пароля
+    ]
+
+    # Генераторы случайных данных
     @staticmethod
     def generate_random_login():
-        """Генерирует случайный логин для курьера"""
         letters = string.ascii_lowercase
         return ''.join(random.choice(letters) for i in range(10))
     
     @staticmethod
     def generate_random_password():
-        """Генерирует случайный пароль для курьера"""
         letters = string.ascii_lowercase + string.digits
         return ''.join(random.choice(letters) for i in range(10))
     
     @staticmethod
     def generate_random_first_name():
-        """Генерирует случайное имя для курьера"""
         letters = string.ascii_lowercase
         return ''.join(random.choice(letters) for i in range(10))
     
-    # Данные для параметризации тестов (обновлённый формат)
+    # Данные для параметризации тестов создания курьера
     MISSING_FIELDS = [
         ("login", {"password": "pass123", "firstName": "Иван"}),      # нет login
-        ("password", {"login": "test_user", "firstName": "Иван"}),    # нет password
+        ("password", {"login": "test_user", "firstName": "Иван"})     # нет password
     ]
 
 class OrderData:
@@ -43,7 +48,6 @@ class OrderData:
         []  # без цвета
     ]
     
-    # Базовые данные для заказа
     BASE_ORDER = {
         "firstName": "Алексей",
         "lastName": "Смирнов",
