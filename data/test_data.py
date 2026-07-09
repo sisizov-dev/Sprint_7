@@ -15,7 +15,7 @@ class CourierData:
     
     MISSING_LOGIN_FIELDS = [
         ("login", {"password": "123456"}),       # нет логина
-        ("password", {"login": "test_courier"})  # нет пароля
+        ("password", {"login": "test_courier", "password": ""})  # нет пароля
     ]
 
     # Генераторы случайных данных
