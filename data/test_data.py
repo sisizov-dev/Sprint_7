@@ -45,7 +45,7 @@ class OrderData:
         ["BLACK"],
         ["GREY"],
         ["BLACK", "GREY"],
-        []  # без цвета
+        []  
     ]
     
     BASE_ORDER = {
@@ -56,5 +56,6 @@ class OrderData:
         "phone": "+79001234567",
         "rentTime": 5,
         "deliveryDate": "2026-07-10",
-        "comment": "Тестовый заказ"
+        "comment": "Тестовый заказ",
+        "color": [] 
     }
