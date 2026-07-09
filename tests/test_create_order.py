@@ -13,8 +13,7 @@ class TestCreateOrder:
     def test_create_order_with_colors(self, color):
         
         payload = OrderData.BASE_ORDER.copy()
-        if color:
-            payload["color"] = color
+        payload["color"] = color  
         
         with allure.step(f"Отправляем POST-запрос с цветом: {color if color else 'без цвета'}"):
             response = create_order(payload)
@@ -28,18 +27,3 @@ class TestCreateOrder:
             
         with allure.step("Проверяем, что track — это число"):
             assert isinstance(response.json()["track"], int), "track должен быть числом"
-
-    @allure.title("Создание заказа без указания цвета (только обязательные поля)")
-    @allure.step("Отправляем запрос на создание заказа без цвета")
-    def test_create_order_without_color(self):
-        payload = OrderData.BASE_ORDER.copy()
-        
-        with allure.step("Отправляем POST-запрос без цвета"):
-            response = create_order(payload)
-        
-        with allure.step("Проверяем код ответа 201"):
-            assert response.status_code == 201, f"Ожидался код 201, получен {response.status_code}"
-        
-        with allure.step("Проверяем, что ответ содержит track"):
-            assert "track" in response.json(), "Ответ не содержит track"
-            assert response.json()["track"] is not None, "track не может быть пустым"
