@@ -2,7 +2,7 @@ import allure
 import pytest
 from helpers.api_helpers import create_courier, login_courier
 from data.test_data import CourierData
-
+from helpers.generators import generate_random_login, generate_random_password, generate_random_first_name
 
 @allure.feature("Создание курьера")
 class TestCreateCourier:
@@ -10,9 +10,9 @@ class TestCreateCourier:
     @allure.title("Успешное создание курьера с валидными данными")
     @allure.step("Отправляем запрос на создание курьера")
     def test_create_courier_success(self):
-        login = CourierData.generate_random_login()
-        password = CourierData.generate_random_password()
-        first_name = CourierData.generate_random_first_name()
+        login = generate_random_login()
+        password = generate_random_password()
+        first_name = generate_random_first_name()
 
         payload = {
             "login": login,
@@ -76,8 +76,8 @@ class TestCreateCourier:
     def test_create_courier_with_existing_login_fails(self, create_and_get_courier_data):
         login, _, _ = create_and_get_courier_data
 
-        new_password = CourierData.generate_random_password()
-        new_first_name = CourierData.generate_random_first_name()
+        new_password = generate_random_password()
+        new_first_name = generate_random_first_name()
 
         payload = {
             "login": login,
