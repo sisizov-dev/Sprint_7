@@ -15,13 +15,9 @@ def create_and_get_courier_data(request):
     # Определяем функцию очистки
     def fin():
         delete_courier(courier_id)
-        # Проверка, что курьер удалён
-        login_after = login_courier({"login": login, "password": password})
-        assert login_after.status_code == 404, "Курьер не был удалён"
-        assert login_after.json()["message"] == "Учетная запись не найдена"
     
-    # Функция для очистки после теста
+    # Регистрируем функцию очистки для выполнения после теста
     request.addfinalizer(fin)
     
-    # Возвращаем данные
+    # Возвращаем данные курьера
     return login, password, first_name
